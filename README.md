@@ -61,6 +61,10 @@ dotnet publish -c Release -r win-x64 --self-contained true ^
   -p:EnableCompressionInSingleFile=true -p:DebugType=none
 ```
 
+### CI
+
+Every push to `main` builds the project and publishes a single-file `Hatirlatici.exe` as a build artifact under **Actions** (no release is created automatically).
+
 ## Project layout
 
 ```
