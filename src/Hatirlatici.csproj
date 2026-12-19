@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>Alarmia</RootNamespace>
+    <AssemblyName>Hatirlatici</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <Title>Hatirlatici</Title>
+    <Product>Hatırlatıcı</Product>
+    <Company>Hatirlatici</Company>
+    <Description>Hatırlatıcı - a modern reminder app for Windows</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\alarmia.ico" />
+    <Resource Include="Assets\alarmia.png" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,174 @@
+<Window x:Class="Alarmia.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:Alarmia.Controls" Title="Hatırlatıcı" Width="760" Height="900" MinHeight="620" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="#00FFFFFF" ResizeMode="CanMinimize" ShowInTaskbar="True" FontFamily="Segoe UI Variable Text, Segoe UI" UseLayoutRounding="True" SnapsToDevicePixels="True" Icon="pack://application:,,,/Assets/alarmia.ico" xmlns:alarmia="clr-namespace:Alarmia">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <DataTemplate x:Key="AlarmCardTemplate">
+        <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{DynamicResource RadiusCard}" Margin="0,0,0,8" Padding="22,10,16,10" Cursor="Hand" MouseLeftButtonUp="Card_MouseLeftButtonUp">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Name="Info">
+              <TextBlock FontFamily="Segoe UI Light" FontSize="46" Foreground="{DynamicResource TextBrush}" Text="{Binding TimeText}" />
+              <TextBlock FontSize="17" TextWrapping="Wrap" Margin="0,0,8,0" Foreground="{DynamicResource SubTextBrush}" Text="{Binding Subtitle}" />
+              <TextBlock FontSize="15" Margin="0,4,0,0" Foreground="{DynamicResource AccentBrush}" Text="{Binding Caption}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+              <ToggleButton HorizontalAlignment="Right" Style="{StaticResource PillToggle}" IsChecked="{Binding Enabled, Mode=TwoWay}" />
+              <Button Content="" Margin="0,4,0,0" HorizontalAlignment="Right" Style="{StaticResource IconButton}" Click="DeleteButton_Click" />
+            </StackPanel>
+          </Grid>
+        </Border>
+        <DataTemplate.Triggers>
+          <DataTrigger Value="False" Binding="{Binding Enabled}">
+            <Setter TargetName="Info" Property="UIElement.Opacity" Value="0.45" />
+          </DataTrigger>
+        </DataTemplate.Triggers>
+      </DataTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="12">
+    <Border Name="Shell" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusWindow}">
+      <UIElement.Effect>
+        <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.5" Color="Black" />
+      </UIElement.Effect>
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="44" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Name="TitleBar" Row="0" Background="#00FFFFFF" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+          <StackPanel Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center">
+            <Image Source="pack://application:,,,/Assets/alarmia.png" Width="18" Height="18" RenderOptions.BitmapScalingMode="HighQuality" />
+            <TextBlock Text="Hatırlatıcı" Margin="8,0,0,0" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource SubTextBrush}" VerticalAlignment="Center" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Style="{StaticResource TitleButton}" Content="" Click="MinButton_Click" />
+            <Button Style="{StaticResource CloseButton}" Content="" Click="CloseButton_Click" />
+          </StackPanel>
+        </Grid>
+        <StackPanel Grid.Row="1" Margin="24,2,24,10">
+          <TextBlock Name="HeaderTitle" FontSize="36" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+        </StackPanel>
+        <Grid Row="2">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0" Focusable="False">
+            <ItemsControl Name="AlarmList" Margin="16,0,6,8" Focusable="False" ItemTemplate="{StaticResource AlarmCardTemplate}" />
+          </ScrollViewer>
+          <StackPanel Name="EmptyState" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="30,0,30,40" IsHitTestVisible="False">
+            <TextBlock Text="" FontFamily="{StaticResource IconFont}" FontSize="56" HorizontalAlignment="Center" Foreground="{DynamicResource TrackOffBrush}" />
+            <TextBlock Name="EmptyTitle" FontSize="22" FontWeight="SemiBold" Margin="0,14,0,4" HorizontalAlignment="Center" Foreground="{DynamicResource TextBrush}" />
+          </StackPanel>
+        </Grid>
+        <Grid Row="3" Margin="22,6,22,20">
+          <Button Name="SettingsButton" Style="{StaticResource GearButton}" Content="" HorizontalAlignment="Left" Click="SettingsButton_Click" />
+          <Button Name="AddButton" Style="{StaticResource PrimaryButton}" Height="50" Padding="28,0" HorizontalAlignment="Right" Click="AddButton_Click" />
+        </Grid>
+        <Border Name="EditorOverlay" Grid.RowSpan="4" Visibility="Collapsed" Background="{DynamicResource OverlayBrush}" CornerRadius="{DynamicResource RadiusWindow}">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" VerticalAlignment="Center" Focusable="False" Margin="0,10">
+            <Border Margin="18,8" Padding="22,20" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusCard}">
+              <StackPanel>
+                <TextBlock Name="EditorTitle" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,6">
+                  <c:NumberSpinner x:Name="HourSpinner" Minimum="0" Maximum="23" />
+                  <TextBlock Name="ColonText" Text=":" FontFamily="Segoe UI Variable Display, Segoe UI" FontWeight="SemiBold" FontSize="48" Margin="10,22,10,0" VerticalAlignment="Center" Foreground="{DynamicResource AccentBrush}" />
+                  <c:NumberSpinner x:Name="MinuteSpinner" Minimum="0" Maximum="59" />
+                </StackPanel>
+                <Border HorizontalAlignment="Center" Margin="0,4,0,14" Padding="14,6" Background="{DynamicResource AccentSoftBrush}" CornerRadius="14">
+                  <TextBlock Name="EditorPreview" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" />
+                </Border>
+                <TextBlock Name="NameLabel" FontSize="14" FontWeight="SemiBold" Margin="2,0,0,6" Foreground="{DynamicResource SubTextBrush}" />
+                <TextBox Name="NameBox" Style="{StaticResource FormTextBox}" MaxLength="40" ContextMenu="{x:Null}" PreviewKeyDown="NameBox_PreviewKeyDown" />
+                <TextBlock Name="RepeatLabel" FontSize="14" FontWeight="SemiBold" Margin="2,14,0,6" Foreground="{DynamicResource SubTextBrush}" />
+                <Grid Margin="0,0,0,10">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <RadioButton Name="ModeDays" Grid.Column="0" GroupName="mode" Style="{StaticResource SegmentRadio}" Click="Mode_Click" />
+                  <RadioButton Name="ModeDate" Grid.Column="2" GroupName="mode" Style="{StaticResource SegmentRadio}" Click="Mode_Click" />
+                </Grid>
+                <StackPanel Name="DaysPanel">
+                  <UniformGrid Name="DayPanel" Columns="7" Margin="-2,0" />
+                </StackPanel>
+                <StackPanel Name="DatePanel" Visibility="Collapsed">
+                  <c:MonthPicker x:Name="MonthPick" MaxWidth="660" HorizontalAlignment="Stretch" />
+                </StackPanel>
+                <Grid Margin="0,18,0,0">
+                  <StackPanel Name="RepeatPanel" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <ToggleButton Name="RepeatToggle" Style="{StaticResource PillToggle}" Click="RepeatToggle_Click" />
+                    <TextBlock Name="RepeatToggleLabel" FontSize="16" Margin="10,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextBrush}" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Name="CancelButton" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Click="CancelButton_Click" />
+                    <Button Name="SaveButton" Style="{StaticResource PrimaryButton}" Click="SaveButton_Click" />
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+            </Border>
+          </ScrollViewer>
+        </Border>
+        <Border Name="SettingsOverlay" Grid.RowSpan="4" Visibility="Collapsed" Background="{DynamicResource OverlayBrush}" CornerRadius="{DynamicResource RadiusWindow}">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" VerticalAlignment="Center" Focusable="False" Margin="0,10">
+            <Border HorizontalAlignment="Center" MaxWidth="640" MinWidth="540" Margin="18,8" Padding="26,22" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusCard}">
+              <StackPanel>
+                <TextBlock Name="SettingsTitle" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                <Grid Margin="0,20,0,0">
+                  <TextBlock Name="StartupLabel" FontSize="17" VerticalAlignment="Center" Foreground="{DynamicResource TextBrush}" />
+                  <ToggleButton Name="StartupToggle" Style="{StaticResource PillToggle}" HorizontalAlignment="Right" Click="StartupToggle_Click" />
+                </Grid>
+                <Grid Margin="0,14,0,0">
+                  <TextBlock Name="TrayLabel" FontSize="17" VerticalAlignment="Center" Foreground="{DynamicResource TextBrush}" />
+                  <ToggleButton Name="TrayToggle" Style="{StaticResource PillToggle}" HorizontalAlignment="Right" Click="TrayToggle_Click" />
+                </Grid>
+                <TextBlock Name="AppearanceLabel" FontSize="14" FontWeight="SemiBold" Margin="2,22,0,6" Foreground="{DynamicResource SubTextBrush}" />
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <RadioButton Name="StyleWin11" Grid.Column="0" GroupName="style" Tag="win11" Style="{StaticResource SegmentRadio}" Click="StyleRadio_Click" />
+                  <RadioButton Name="StyleWin10" Grid.Column="2" GroupName="style" Tag="win10" Style="{StaticResource SegmentRadio}" Click="StyleRadio_Click" />
+                </Grid>
+                <TextBlock Name="ThemeLabel" FontSize="14" FontWeight="SemiBold" Margin="2,16,0,6" Foreground="{DynamicResource SubTextBrush}" />
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <RadioButton Name="ThemeDark" Grid.Column="2" GroupName="theme" Tag="dark" Style="{StaticResource SegmentRadio}" Click="ThemeRadio_Click" />
+                  <RadioButton Name="ThemeLight" Grid.Column="4" GroupName="theme" Tag="light" Style="{StaticResource SegmentRadio}" Click="ThemeRadio_Click" />
+                  <RadioButton Name="ThemeSystem" Grid.Column="0" GroupName="theme" Tag="system" Style="{StaticResource SegmentRadio}" Click="ThemeRadio_Click" />
+                </Grid>
+                <TextBlock Name="LanguageLabel" FontSize="14" FontWeight="SemiBold" Margin="2,16,0,6" Foreground="{DynamicResource SubTextBrush}" />
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <RadioButton Name="LangAuto" Grid.Column="0" GroupName="lang" Tag="auto" Style="{StaticResource SegmentRadio}" Click="LanguageRadio_Click" />
+                  <RadioButton Name="LangEn" Grid.Column="2" GroupName="lang" Tag="en" Style="{StaticResource SegmentRadio}" Click="LanguageRadio_Click" />
+                  <RadioButton Name="LangTr" Grid.Column="4" GroupName="lang" Tag="tr" Style="{StaticResource SegmentRadio}" Click="LanguageRadio_Click" />
+                </Grid>
+                <Button Name="TestButton" Style="{StaticResource SecondaryButton}" Margin="0,24,0,0" HorizontalAlignment="Left" Click="TestButton_Click" />
+                <Grid Margin="0,22,0,0">
+                  <Button Name="QuitButton" Style="{StaticResource SecondaryButton}" Foreground="{DynamicResource DangerBrush}" HorizontalAlignment="Left" Click="QuitButton_Click" />
+                  <Button Name="SettingsCloseButton" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" Click="SettingsCloseButton_Click" />
+                </Grid>
+              </StackPanel>
+            </Border>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

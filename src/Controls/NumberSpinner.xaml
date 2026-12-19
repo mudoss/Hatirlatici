@@ -1,0 +1,39 @@
+<UserControl x:Class="Alarmia.Controls.NumberSpinner" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="128" Focusable="False" xmlns:controls="clr-namespace:Alarmia.Controls;assembly=Hatirlatici">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="Tile" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{DynamicResource Surface2Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="Border.CornerRadius" Value="{DynamicResource RadiusCard}" />
+        <Setter Property="Border.Padding" Value="6,8,6,6" />
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentTrackBrush}" />
+          </Trigger>
+          <Trigger Property="UIElement.IsKeyboardFocusWithin" Value="True">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Style="{StaticResource Tile}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <TextBlock Name="CaptionText" Grid.Row="0" HorizontalAlignment="Center" Margin="0,2,0,0" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" />
+      <RepeatButton Name="UpButton" Grid.Row="1" Style="{StaticResource SpinArrow}" Content="" Delay="400" Interval="80" Click="UpButton_Click" />
+      <TextBox Name="Box" Grid.Row="2" Style="{StaticResource BareTextBox}" FontFamily="Segoe UI Variable Display, Segoe UI Semilight, Segoe UI" FontWeight="SemiBold" FontSize="62" Text="00" MaxLength="2" TextAlignment="Center" HorizontalContentAlignment="Center" ContextMenu="{x:Null}" PreviewTextInput="Box_PreviewTextInput" PreviewKeyDown="Box_PreviewKeyDown" PreviewMouseLeftButtonDown="Box_PreviewMouseLeftButtonDown" GotKeyboardFocus="Box_GotKeyboardFocus" LostKeyboardFocus="Box_LostKeyboardFocus">
+        <UIElement.RenderTransform>
+          <TranslateTransform x:Name="DigitShift" Y="0" />
+        </UIElement.RenderTransform>
+      </TextBox>
+      <RepeatButton Name="DownButton" Grid.Row="3" Style="{StaticResource SpinArrow}" Content="" Delay="400" Interval="80" Click="DownButton_Click" />
+    </Grid>
+  </Border>
+</UserControl>

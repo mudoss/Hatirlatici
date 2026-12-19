@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.pdb
+
+# Publish output
+publish/
+out/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
