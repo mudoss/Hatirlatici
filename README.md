@@ -1,4 +1,4 @@
-# Hatirlatici (Hatırlatıcı)
+# Hatirlatici
 
 A lightweight, modern reminder & alarm app for Windows 10/11, built with **.NET 8 + WPF**.
 
@@ -29,7 +29,7 @@ Grab the latest **`Hatirlatici.exe`** from the [Releases](https://github.com/mud
 
 - **Portable / self-contained**: double-click to run. No .NET runtime installation needed.
 - **Install**: run `Hatirlatici.exe --install` (or rename it so the name contains `setup`, e.g. `Hatirlatici-Setup.exe`, and run it).
-- **Uninstall**: Settings → Windows "Apps & features" → *Hatırlatıcı*, or run `Hatirlatici.exe --uninstall`.
+- **Uninstall**: Settings → Windows "Apps & features" → *Hatirlatici* (registered under its Turkish display name), or run `Hatirlatici.exe --uninstall`.
 
 ### Command-line switches
 
@@ -122,7 +122,7 @@ Everything is stored locally — the app makes **no network requests** and colle
 
 This repository is a **decompiled and reconstructed source** of the original `Hatirlatici.exe` (v1.0.0), produced with ILSpy and the BAML decompiler, then cleaned up so it compiles as a normal WPF project:
 
-- The internal assembly/namespace name is `Alarmia`; the product name is **Hatırlatıcı**.
+- The internal assembly/namespace name is `Alarmia`; the product name is **Hatirlatici** (its Windows display name is localised).
 - Compiler-generated `InitializeComponent` / `IComponentConnector` plumbing was removed and replaced by real XAML files (`App.xaml`, `MainWindow.xaml`, `Controls/NumberSpinner.xaml`, `Themes/Styles.xaml`).
 - Behaviour is identical to the original binary; the original EXE is attached to the Releases page for comparison.
 
