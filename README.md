@@ -1,33 +1,28 @@
 # Hatirlatici
 
-A lightweight reminder & alarm app for Windows 10/11, built with .NET 8 + WPF.
+Hatirlatici is a lightweight reminder and alarm utility for Windows.
 
-## Features
+## What It Is Used For
+Hatirlatici is a simple desktop application to help you keep track of tasks, deadlines, and daily reminders with timely alerts and alarms.
 
-- One-time or repeating reminders (selected weekdays or every day) and date reminders
-- Native Windows toast notifications, with a tray fallback
-- Runs in the background; tray icon; optional start with Windows
-- Light / dark / system theme, Windows 10 & Windows 11 styles, English and Turkish
-- Single instance; reminders stored locally in `%APPDATA%\Alarmia\alarms.json` (with backup)
-- Self-installing: per-user install, shortcuts, uninstall entry
+---
 
-## Download
+## Program Features
 
-Grab **`Hatirlatici.exe`** from the [Releases](https://github.com/mudoss/Hatirlatici/releases) page — self-contained, no .NET install needed.
+- **⏰ Custom Alarms & Reminders**: Schedule notifications for any time.
+- **🔔 Visual Alerts**: Clear popup notifications when time arrives.
+- **🌙 Dark WPF UI**: Clean and minimal interface.
+- **🪶 Low Resource Usage**: Runs quietly in the system tray.
 
-- **Install**: run `Hatirlatici.exe --install`
-- **Uninstall**: run `Hatirlatici.exe --uninstall`
-- **Background**: `--background` starts minimized to the tray
+---
 
-## Build
+## How to Use
 
-```powershell
-cd src
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ..\dist
-```
+1. Open Hatirlatici.
+2. Enter your reminder message and set the target time.
+3. Receive pop-up notifications when your reminder triggers.
 
-The repository is a reconstructed source of the original v1.0.0 binary (internal assembly name `Alarmia`); behaviour is identical.
+---
 
 ## License
-
-[MIT](LICENSE)
+MIT License
