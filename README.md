@@ -1,7 +1,5 @@
 # Hatirlatici
 
-![Preview](src/Assets/alarmia.png)
-
 Hatirlatici is a lightweight reminder and alarm utility for Windows.
 
 ## What It Is Used For
