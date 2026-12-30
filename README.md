@@ -1,53 +1,53 @@
-# Hatirlatici
+# Hatırlatıcı
 
-Hatirlatici is a lightweight reminder and alarm utility for Windows.
+Hatırlatıcı, Windows için hafif bir hatırlatıcı ve alarm programıdır.
 
-## What It Is Used For
-Hatirlatici is a simple desktop application to help you keep track of tasks, deadlines, and daily reminders with timely alerts and alarms.
-
----
-
-## Program Features
-
-- **⏰ Custom Alarms & Reminders**: Schedule notifications for any time.
-- **🔔 Visual Alerts**: Clear popup notifications when time arrives.
-- **🌙 Dark WPF UI**: Clean and minimal interface.
-- **🪶 Low Resource Usage**: Runs quietly in the system tray.
-- **📅 Flexible timing**: pick a time of day and the days of the week (single days, Weekdays, Weekend or your own selection) or a specific date; reminders can repeat daily.
-- **🔔 Windows notifications**: reminders appear as Windows toast notifications with sound; missed reminders are shown too, and there is a test notification button.
-- **⚙️ Settings**: start with Windows, tray icon, dark / light / system theme, Windows 10 / 11 style, Turkish and English.
-- **💤 Runs in the background**: closing the window keeps reminders coming; open it again from the tray or by starting the app.
+## Ne İşe Yarar
+Hatırlatıcı; yapılacakları, son teslim tarihlerini ve günlük hatırlatıcıları zamanı gelince bildirim ve alarmla hatırlatan sade bir masaüstü uygulamasıdır.
 
 ---
 
-## Screenshots / Previews
+## Program Özellikleri
 
-![Preview](src/Assets/alarmia.png)
-
----
-
-## How to Use
-
-1. Open Hatirlatici.
-2. Enter your reminder message and set the target time.
-3. Receive pop-up notifications when your reminder triggers.
-
----
-
-## Download & Install
-
-1. Download `Hatirlatici.exe` from the [Releases](https://github.com/mudoss/Hatirlatici/releases) page — it is a single file and needs no separate .NET install.
-2. To install it with desktop and Start menu shortcuts (and an entry under **Settings > Apps**), rename the file to `setup.exe` and run it. Or just run `Hatirlatici.exe` directly without installing.
-3. Remove it from **Settings > Apps** at any time; you will be asked whether to keep your saved reminders.
-4. Requires 64-bit Windows 10 or 11. Your reminders are saved in `%APPDATA%\Alarmia`.
+- **⏰ Alarm ve hatırlatıcılar**: istediğiniz saat için hatırlatıcı oluşturun.
+- **🔔 Görsel uyarılar**: zamanı gelince ekranda belirgin bildirim.
+- **🌙 Koyu arayüz**: sade ve sıkıştırılmamış tasarım.
+- **🪶 Düşük kaynak kullanımı**: sistem tepsisinde sessizce çalışır.
+- **📅 Esnek zamanlama**: saat ve haftanın günlerini (tek günler, Hafta içi, Hafta sonu ya da kendi seçiminiz) veya belirli bir tarihi seçin; hatırlatıcı her gün tekrarlanabilir.
+- **🔔 Windows bildirimleri**: hatırlatıcılar sesli Windows bildirimi olarak çıkar; kaçırılan hatırlatıcılar da gösterilir, deneme bildirimi düğmesi vardır.
+- **⚙️ Ayarlar**: Windows ile başlat, tepsi simgesi, koyu / açık / otomatik tema, Windows 10 / 11 stili, Türkçe ve İngilizce.
+- **💤 Arka planda çalışır**: pencereyi kapatsanız da hatırlatıcılar gelmeye devam eder; tepsiden ya da programı yeniden başlatarak açabilirsiniz.
 
 ---
 
-## License
+## Ekran Görüntüleri
 
-Hatirlatici is licensed under the **PolyForm Noncommercial License 1.0.0** — see [LICENSE](LICENSE) or <https://polyformproject.org/licenses/noncommercial/1.0.0>.
+![Önizleme](screenshot.png)
 
-- **Allowed:** personal and other non-commercial use (study, hobby projects, private entertainment, research, non-commercial organizations).
-- **Not allowed:** commercial use, commercial distribution, or selling the software.
+---
 
-Copyright (c) 2026 mudoss. For commercial licensing, contact the author.
+## Nasıl Kullanılır
+
+1. Hatırlatıcı'yı başlatın.
+2. Hatırlatıcı mesajınızı yazın ve hedef zamanı belirleyin.
+3. Zamanı gelince açılan bildirimi görün.
+
+---
+
+## İndirme ve Kurulum
+
+1. [Releases](https://github.com/mudoss/Hatirlatici/releases) sayfasından `Hatirlatici.exe` indirin — tek dosyadır, ayrıca .NET kurulumu gerekmez.
+2. Masaüstü ve Başlat menüsü kısayollarıyla (ve **Ayarlar > Uygulamalar** kaydıyla) kurmak için dosyayı `setup.exe` olarak yeniden adlandırıp çalıştırın. Kurulum istemezseniz `Hatirlatici.exe`'yi doğrudan da çalıştırabilirsiniz.
+3. İstediğiniz zaman **Ayarlar > Uygulamalar**'dan kaldırın; kayıtlı hatırlatıcılarınızın silinip silinmeyeceği sorulur.
+4. 64 bit Windows 10 veya 11 gerekir. Hatırlatıcılarınız `%APPDATA%\Alarmia` klasöründe tutulur.
+
+---
+
+## Lisans
+
+Hatırlatıcı **PolyForm Noncommercial License 1.0.0** ile lisanslıdır — bkz. [LICENSE](LICENSE) veya <https://polyformproject.org/licenses/noncommercial/1.0.0>.
+
+- **İzin verilen:** kişisel ve diğer ticari olmayan kullanım (inceleme, hobi projeleri, özel eğlence, araştırma, ticari olmayan kuruluşlar).
+- **Yasak:** ticari kullanım, ticari dağıtım ve programın satılması.
+
+Copyright (c) 2026 mudoss. Ticari lisans için yazarla iletişime geçin.
